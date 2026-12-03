@@ -4,12 +4,14 @@ on:
   schedule:
     # Runs at 01:00 UTC every Sunday (02:00 AM Amsterdam CET)
     - cron: '0 1 * * 0'
-  # Lets you trigger the script manually from the Actions tab to test it
   workflow_dispatch:
 
 permissions:
-  # Required so the workflow can publish to GitHub Releases
   contents: write
+
+env:
+  # Ensures Git initializes as SHA-256 on the runner
+  GIT_DEFAULT_HASH: sha256
 
 jobs:
   scrape:
@@ -17,10 +19,10 @@ jobs:
 
     steps:
       - name: Check out repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: '3.12'
 
@@ -32,6 +34,7 @@ jobs:
 
       - name: Run scraper
         run: |
+          mkdir -p Files
           chmod +x run
           ./run
 
