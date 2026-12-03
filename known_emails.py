@@ -477,7 +477,7 @@ def get_known_emails(id):
         "257000": "stephennikola.bartulica@europarl.europa.eu",
         "257001": "elena.sanchomurillo@europarl.europa.eu",
         "257002": "jose.cepeda@europarl.europa.eu",
-        "257003": "jeannettenicole.baljeu@europarl.europa.eu"
+        "257003": "jeannettenicole.baljeu@europarl.europa.eu",
         "257005": "lubos.blaha@europarl.europa.eu",
         "257007": "erik.kalinak@europarl.europa.eu",
         "257009": "isabel.serrasanchez@europarl.europa.eu",
@@ -567,7 +567,7 @@ def get_known_emails(id):
         "257097": "alberico.gambino@europarl.europa.eu",
         "257098": "gabriela.firea@europarl.europa.eu",
         "257099": "francesco.ventola@europarl.europa.eu",
-        "257100": "gheorghe.carciu@europarl.europa.eu"
+        "257100": "gheorghe.carciu@europarl.europa.eu",
         "257101": "cecilia.strada@europarl.europa.eu",
         "257102": "giorgio.gori@europarl.europa.eu",
         "257103": "stefan.musoiu@europarl.europa.eu",
@@ -733,7 +733,7 @@ def get_known_emails(id):
         "98582": "lorant.vincze@europarl.europa.eu",
         "99878": "waldemar.buda@europarl.europa.eu",
         "99945": "lena.duepont@europarl.europa.eu",
-        "5565": "brice.hortefeux@europarl.europa.eu"
+        "5565": "brice.hortefeux@europarl.europa.eu",
         "202352": "toni.comin@europarl.europa.eu",
         
     }
