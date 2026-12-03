@@ -2,15 +2,15 @@ name: Weekly EP API Scrape
 
 on:
   schedule:
-    # Runs at 01:00 UTC every Sunday (02:00 AM Amsterdam CET)
-    - cron: '0 1 * * 0'
+    # Runs at 04:17 UTC every Saturday (05:17 AM Amsterdam CET)
+    - cron: '17 4 * * 6'
   workflow_dispatch:
 
 permissions:
   contents: write
+  issues: write
 
 env:
-  # Ensures Git initializes as SHA-256 on the runner
   GIT_DEFAULT_HASH: sha256
 
 jobs:
@@ -38,11 +38,27 @@ jobs:
           chmod +x run
           ./run
 
+      - name: Get current date
+        id: date
+        run: echo "today=$(date +'%Y-%m-%d')" >> $GITHUB_OUTPUT
+
       - name: Publish to GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Latest EP MEP Data
-          body: "Automated weekly scrape of European Parliament MEP data."
+          name: "EP MEP Data (${{ steps.date.outputs.today }})"
+          body: "Automated weekly scrape completed on ${{ steps.date.outputs.today }}."
           files: Files/*
           overwrite_files: true
+
+      - name: Open an Issue on failure
+        if: failure()
+        uses: actions/github-script@v8
+        with:
+          script: |
+            github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: 'Weekly EP API Scrape Failed (${{ steps.date.outputs.today }})',
+              body: 'The scheduled scraper failed. Check the [workflow run logs](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}) for details.'
+            })
