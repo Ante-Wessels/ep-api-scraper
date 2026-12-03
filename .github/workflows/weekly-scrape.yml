@@ -1,0 +1,45 @@
+name: Weekly EP API Scrape
+
+on:
+  schedule:
+    # Runs at 01:00 UTC every Sunday (02:00 AM Amsterdam CET)
+    - cron: '0 1 * * 0'
+  # Lets you trigger the script manually from the Actions tab to test it
+  workflow_dispatch:
+
+permissions:
+  # Required so the workflow can publish to GitHub Releases
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Create virtual environment and install dependencies
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install --upgrade pip
+          .venv/bin/pip install -r requirements.txt
+
+      - name: Run scraper
+        run: |
+          chmod +x run
+          ./run
+
+      - name: Publish to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest EP MEP Data
+          body: "Automated weekly scrape of European Parliament MEP data."
+          files: Files/*
+          overwrite_files: true
