@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+
+# ./venv/bin/python ep_api6.py
+
+ARGUMENTS_MEP=" $@"
+
+
+
+
+# --- VENV helpers ---
+run_python_in_venv() {
+    local script="$1"
+    # echo "function run_python_in_venv"
+    shift
+    if [ -d venv ]; then
+        ./venv/bin/python "$script" "$@"
+    elif [ -d .venv ]; then
+        ./.venv/bin/python "$script" "$@"
+    else
+        python3 "$script" "$@"
+    fi
+}
+
+run_python_in_venv ep_api_scraper.py $ARGUMENTS_MEP
