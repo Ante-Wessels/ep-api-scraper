@@ -14,7 +14,9 @@
 
 # sample_meps = ["257081"] # http://
 
-sample_meps = ["118859"] # President EP
+# sample_meps = ["118859"] # President EP
+
+sample_meps = ["197842"] # group disappeared, all have enddates
 
 
 

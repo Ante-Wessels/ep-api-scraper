@@ -268,7 +268,13 @@ def add_country_and_office(mep_id, memberships):
         if "endDate" not in m.get("memberDuring", {})
     ]
 
-    represents_dict = represents_list[0]
+    
+    if len(represents_list) > 0:
+        represents_dict = represents_list[0]
+    else:
+        represents_dict = {}
+        logger.warning(f"mep {mep_id} no current country?")
+
     represents = represents_dict.get("represents", [])
     represents = " ".join(represents)
     represents = last_part(represents)
@@ -336,8 +342,11 @@ def add_ep_group(mep_id, memberships):
         and m.get("organization") is not None
     ]
 
-
-    group_dict = group_list[0]
+    if len(group_list) > 0:
+        group_dict = group_list[0]
+    else:
+        group_dict = {}
+        logger.warning(f"mep {mep_id} no current group?")
     org = group_dict.get("organization", "")
     role = group_dict.get("role", "")
 
