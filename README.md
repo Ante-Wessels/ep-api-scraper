@@ -10,7 +10,9 @@ Vrijschrift publishes the files:
 
 https://people.vrijschrift.org/~ante/MEP-info-report/
 
-In case Parltrack is under long term maintenance, this script can provide an alternative source for the mep-info-report script. It uses the EP API, and writes a json file. It replaces mep-scraper, which uses the EP website. 
+In case Parltrack is under long term maintenance, this script can provide an alternative source for the mep-info-report script. It uses the EP API, and writes a json file. An alternative helper script is mep-scraper, which uses the EP website.
+
+Scraping an API is easier than scraping a website. However, both may have their errors and can be unstable.
 
 
 ## Admin info
@@ -43,5 +45,5 @@ It is superseded by mep-info-report, which uses Parltrack data, stores data in a
 
 mep-scraper is now limited to downloading and exporting its dictionary in a json, which is used by mep-info-report.
 
-mep-scraper is now replaced by this script.
+This script provides a second alternative source. 
 
