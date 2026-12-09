@@ -92,7 +92,7 @@ def lookup_ep_id(numerical_id):
     except RuntimeError as e:
         return f"Error: {e}"
 
-    return translations.get(str(numerical_id), f"Unknown ID ({numerical_id})")
+    return translations.get(str(numerical_id), f"unlisted_org_({numerical_id})")
 
 
 

@@ -1,6 +1,6 @@
 
 
-# sample_meps = ["111412"]
+sample_meps = ["111412"]
 
 # first one fake, to test errors and continue (error 404, goes fast):
 # sample_meps = ["9999999999", "111412"]
@@ -16,7 +16,7 @@
 
 # sample_meps = ["118859"] # President EP
 
-sample_meps = ["197842"] # group disappeared, all have enddates
+# sample_meps = ["197842"] # group disappeared, all have enddates
 
 
 

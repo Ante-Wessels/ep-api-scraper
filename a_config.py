@@ -4,8 +4,8 @@ from pathlib import Path
 
 # for testing: all or sample. 
 # samples: see a_data.py
-use_sample = False
-# use_sample = True
+# use_sample = False
+use_sample = True
 
 # for debugging, csv with all fields
 # the formatted json often usually enough
