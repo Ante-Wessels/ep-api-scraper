@@ -4,22 +4,25 @@ from pathlib import Path
 
 # for testing: all or sample. 
 # samples: see a_data.py
-# use_sample = False
-use_sample = True
+use_sample = False
+# use_sample = True
 
 # for debugging, csv with all fields
 # the formatted json often usually enough
 print_csv_flag = False
 
 
-# needed for info-report script
-dump_json = "scraper-dict.json"
+
+
+
 
 
 
 
 # stuff for the script
-
+committees_now = set()
+countries_now = set()
+groups_now = set()
 
 failed_downloads = []
 
@@ -36,6 +39,11 @@ keys_today = []
 
 list_more = []
 list_more_html = []
+
+# needed for info-report script
+dump_json = "scraper-dict.json"
+
+
 
 
 BASE_DIR = Path(__file__).resolve().parent

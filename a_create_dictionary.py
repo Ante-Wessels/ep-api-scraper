@@ -27,7 +27,7 @@ from known_emails import get_known_emails
 
 import a_config
 
-from a_data import known_media, known_main_api_keys, group_name_en , gr_sort_str, group_pos_short, media_table, country_names, staff_strings, role_labels, gender_names, role_abbr
+from a_data import known_media, known_main_api_keys, group_name_en , gr_sort_str, group_pos_short, media_table, country_names, staff_strings, role_labels, gender_names, role_abbr, committees_2014, groups_2026
 
 
 import logging
@@ -247,7 +247,10 @@ def add_committees(mep_id, memberships):
         abbr_list = [lookup_ep_id(o) for o in current_orgs]
 
         abbr_list = sorted(abbr_list)
-        # needed as positions can change, triggering changesreports
+        # sorting needed as positions can change, triggering changes reports
+        for i in abbr_list:
+            a_config.committees_now.add(i)
+
         role = last_part(role)
         role = role_labels.get(role, role.replace("_", " ").title())        
         a_config.ep_dict[mep_id][role] = " ; ".join(abbr_list)  # for special-[date].csv
@@ -280,6 +283,7 @@ def add_country_and_office(mep_id, memberships):
     represents = last_part(represents)
     represents = country_names.get(represents, represents)
     a_config.ep_dict[mep_id]["Country"] = represents
+    a_config.countries_now.add(represents)
 
     citizenship = a_config.ep_dict[mep_id]["Citizen"]
     if represents != citizenship:
@@ -359,13 +363,15 @@ def add_ep_group(mep_id, memberships):
         role = group_pos_short[role]
     if role in gr_sort_str:
         gps = gr_sort_str[role]
-        # print(f"pgs: {gps}")
+        # print(f"gps: {gps}")
     if role not in gr_sort_str:
         logger.info(f"group role not in gr_sort_str {role}")
 
     a_config.ep_dict[mep_id]["Group"] = org
     a_config.ep_dict[mep_id]["Group_role"] = role
     a_config.ep_dict[mep_id]["gps"] = gps
+    
+    a_config.groups_now.add(org)
     
 
         
@@ -492,6 +498,29 @@ def post_extraction():
     total_e = a_config.count_emails + a_config.count_imported_emails
     logger.info(f"emails total: {total_e}")
     logger.info(f"2nd emails found: {a_config.count_2nd_emails}")
+
+    missing_com = [x for x in committees_2014 if x not in a_config.committees_now]
+    if len(missing_com) > 0:
+        logger.warning(f"sample or missing committees? {missing_com}")
+    committees_new = [x for x in a_config.committees_now if x not in committees_2014]
+    if len(committees_new) > 0:
+        logger.info(f"new or temporary committees? {committees_new}")
+    
+    countries_2026 = list(country_names.values())
+    missing_countries = [x for x in countries_2026 if x not in a_config.countries_now]
+    if len(missing_countries) > 0:
+        logger.warning(f"sample or missing countries? {missing_countries}")    
+    countries_new = [x for x in a_config.countries_now if x not in countries_2026]
+    if len(countries_new) > 0:
+        logger.warning(f"new country? {countries_new}")
+    
+    missing_groups = [x for x in groups_2026 if x not in a_config.groups_now]
+    if len(missing_groups) > 0:
+        logger.warning(f"sample or missing groups? {missing_groups}")
+    groups_new = [x for x in a_config.groups_now if x not in groups_2026]
+    if len(groups_new) > 0:
+        logger.info(f"new or temporary groups? {groups_new}")
+    
     # logger.info(f"platforms today: {a_config.platforms_today}")
     # new_medium, could be used for dynamic csv field creation:
     new_medium = [x for x in a_config.platforms_today if x not in known_media]

@@ -1,6 +1,6 @@
 
 
-sample_meps = ["111412"]
+# sample_meps = ["111412"]
 
 # first one fake, to test errors and continue (error 404, goes fast):
 # sample_meps = ["9999999999", "111412"]
@@ -8,7 +8,7 @@ sample_meps = ["111412"]
 # good mix functions and media:
 # sample_meps = ["118859", "197770", "1909", "124884", "197552", "23699", "97968", "96791", "111412", "5565", "58766", "101039", "28223"]
 
-# sample_meps = ["118859", "197770", "1909","23699", "97968", "96791"]
+sample_meps = ["118859", "197770", "1909","23699", "97968", "96791"]
 
 # sample_meps = ["96791"] # 2 facebook
 
@@ -91,8 +91,9 @@ country_names = {
     "SVN": "Slovenia",
     "ESP": "Spain",
     "SWE": "Sweden",
+}
 
-    # we'll see
+"""
     "ALB": "Albania",
     "BIH": "Bosnia and Herzegovina",
     "GEO": "Georgia",
@@ -103,7 +104,8 @@ country_names = {
     "SRB": "Serbia",
     "TUR": "Turkey",
     "UKR": "Ukraine",
-}
+"""    
+
 
 
 
@@ -179,3 +181,37 @@ group_name_en = {
     "NI": "NA",
 }
 
+
+groups_2026 = ["Greens/EFA", "Renew", "ESN", "Patriots", "EPP", "ECR", "The Left", "S&D", "NA"]
+
+
+# 8th parliamentary term, and counting
+# updated 2026
+committees_2014 = [
+    "AFET",
+    "DROI",
+    "SEDE",
+    "DEVE",
+    "INTA",
+    "BUDG",
+    "CONT",
+    "ECON",
+    "EMPL",
+    "ENVI",
+    "ITRE",
+    "IMCO",
+    "TRAN",
+    "REGI",
+    "AGRI",
+    "PECH",
+    "CULT",
+    "JURI",
+    "LIBE",
+    "AFCO",
+    "FEMM",
+    "PETI",
+    "SANT",
+    "FISC",
+    "HOUS",
+    "EUDS",
+]
