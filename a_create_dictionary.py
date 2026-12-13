@@ -27,7 +27,8 @@ from known_emails import get_known_emails
 
 import a_config
 
-from a_data import known_media, known_main_api_keys, group_name_en , gr_sort_str, group_pos_short, media_table, country_names, staff_strings, role_labels, gender_names, role_abbr, committees_2014, groups_2026
+from a_data import known_media, known_main_api_keys, group_name_en , gr_sort_str, group_pos_short, media_table, country_names, staff_strings, role_labels, gender_names, role_abbr, committees_2014, groups_2026, political_bodies_2026_fr
+
 
 
 import logging
@@ -199,7 +200,11 @@ def add_political_bodies(mep_id, memberships):
         current_orgs = [o.replace("org/", "") for o in current_orgs]
         abbr_list = [lookup_ep_id(o) for o in current_orgs]
         abbr_list = sorted(abbr_list)
-        # needed as positions can change, triggering changes reports
+        # sorting needed as positions can change, triggering changes reports
+        # still the french abbreviations
+        for i in abbr_list:
+             a_config.political_bodies_now_fr.add(i)
+
         role = last_part(role)
         role = role_labels.get(role, role.replace("_", " ").title())
         short_role = role_abbr.get(role, role)
@@ -210,6 +215,7 @@ def add_political_bodies(mep_id, memberships):
         full_string = full_string + " " + abbr_str
 
     full_string = full_string.strip()
+    # translation to English abbreviations here:
     full_string = staff_strings.get(full_string, full_string)
 
     st_sort_string = sort_staff(full_string)
@@ -520,6 +526,15 @@ def post_extraction():
     groups_new = [x for x in a_config.groups_now if x not in groups_2026]
     if len(groups_new) > 0:
         logger.info(f"new or temporary groups? {groups_new}")
+    
+    missing_pol = [x for x in political_bodies_2026_fr if x not in a_config.political_bodies_now_fr]
+    if len(missing_pol) > 0:
+        logger.warning(f"sample or missing political bodies (FR)? {missing_pol}")
+
+    pol_new = [x for x in a_config.political_bodies_now_fr if x not in political_bodies_2026_fr]
+    if len(pol_new) > 0:
+        logger.info(f"new political bodies (FR)? {pol_new}")
+    
     
     # logger.info(f"platforms today: {a_config.platforms_today}")
     # new_medium, could be used for dynamic csv field creation:

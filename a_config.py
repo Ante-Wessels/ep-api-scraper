@@ -23,6 +23,7 @@ print_csv_flag = False
 committees_now = set()
 countries_now = set()
 groups_now = set()
+political_bodies_now_fr = set()
 
 failed_downloads = []
 
