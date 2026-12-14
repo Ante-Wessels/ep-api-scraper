@@ -38,6 +38,10 @@ logger = logging.getLogger()
 setup_logging()
 
 
+count_com = 0
+count_pol = 0
+count_groups = 0
+count_countries = 0
 
 def create_dictionary(profile):
     """
@@ -171,6 +175,7 @@ def add_homepage(mep_id, profile):
 def add_political_bodies(mep_id, memberships):
     full_string = ""
     st_sort_string = ""
+    global count_pol
     
     roles = [
         "def/ep-roles/PRESIDENT",
@@ -204,6 +209,7 @@ def add_political_bodies(mep_id, memberships):
         # still the french abbreviations
         for i in abbr_list:
              a_config.political_bodies_now_fr.add(i)
+             count_pol +=1
 
         role = last_part(role)
         role = role_labels.get(role, role.replace("_", " ").title())
@@ -226,6 +232,7 @@ def add_political_bodies(mep_id, memberships):
     
 
 def add_committees(mep_id, memberships):
+    global count_com
     roles = [
         "def/ep-roles/CHAIR",
         "def/ep-roles/CHAIR_VICE",
@@ -256,6 +263,9 @@ def add_committees(mep_id, memberships):
         # sorting needed as positions can change, triggering changes reports
         for i in abbr_list:
             a_config.committees_now.add(i)
+            count_com +=1
+            
+            
 
         role = last_part(role)
         role = role_labels.get(role, role.replace("_", " ").title())        
@@ -270,6 +280,7 @@ def add_country_and_office(mep_id, memberships):
     represents country, note the api also has citizenship
     this API dict also has phones, buildings and offices
     """
+    global count_countries
     represents_list = [
         m
         for m in memberships
@@ -280,6 +291,7 @@ def add_country_and_office(mep_id, memberships):
     
     if len(represents_list) > 0:
         represents_dict = represents_list[0]
+        count_countries += 1
     else:
         represents_dict = {}
         logger.warning(f"mep {mep_id} no current country?")
@@ -341,6 +353,7 @@ def add_national_party(mep_id, memberships):
         
 
 def add_ep_group(mep_id, memberships):
+    global count_groups
     gps = ""
     classification = "def/ep-entities/EU_POLITICAL_GROUP"
 
@@ -354,6 +367,7 @@ def add_ep_group(mep_id, memberships):
 
     if len(group_list) > 0:
         group_dict = group_list[0]
+        count_groups +=1
     else:
         group_dict = {}
         logger.warning(f"mep {mep_id} no current group?")
@@ -499,11 +513,10 @@ def add_list_more(mep_id):
 
 
 def post_extraction():
-    logger.info(f"emails found: {a_config.count_emails}")
-    logger.info(f"imported known emails: {a_config.count_imported_emails}")
-    total_e = a_config.count_emails + a_config.count_imported_emails
-    logger.info(f"emails total: {total_e}")
-    logger.info(f"2nd emails found: {a_config.count_2nd_emails}")
+    global count_com
+    global count_pol
+    global count_groups
+    global count_countries
 
     missing_com = [x for x in committees_2014 if x not in a_config.committees_now]
     if len(missing_com) > 0:
@@ -527,14 +540,13 @@ def post_extraction():
     if len(groups_new) > 0:
         logger.info(f"new or temporary groups? {groups_new}")
     
+    
     missing_pol = [x for x in political_bodies_2026_fr if x not in a_config.political_bodies_now_fr]
     if len(missing_pol) > 0:
         logger.warning(f"sample or missing political bodies (FR)? {missing_pol}")
-
     pol_new = [x for x in a_config.political_bodies_now_fr if x not in political_bodies_2026_fr]
     if len(pol_new) > 0:
         logger.info(f"new political bodies (FR)? {pol_new}")
-    
     
     # logger.info(f"platforms today: {a_config.platforms_today}")
     # new_medium, could be used for dynamic csv field creation:
@@ -545,6 +557,17 @@ def post_extraction():
     new_api_key = [x for x in a_config.keys_today if x not in known_main_api_keys]
     if new_api_key:
         logger.warning(f"new api key: {new_api_key}")
+
+    logger.info(f"emails found: {a_config.count_emails}")
+    logger.info(f"imported known emails: {a_config.count_imported_emails}")
+    total_e = a_config.count_emails + a_config.count_imported_emails
+    logger.info(f"emails total: {total_e}")
+    logger.info(f"2nd emails found: {a_config.count_2nd_emails}")
+
+    logger.info(f"countries membership: {count_countries}")
+    logger.info(f"groups membership: {count_groups}")
+    logger.info(f"committees membership: {count_com}")
+    logger.info(f"political bodies membership: {count_pol}")    
     
 
 def get_field_names(code):
