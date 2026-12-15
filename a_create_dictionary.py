@@ -38,10 +38,24 @@ logger = logging.getLogger()
 setup_logging()
 
 
+
+platforms_today = []
+keys_today = []
+
+committees_now = set()
+countries_now = set()
+groups_now = set()
+political_bodies_now_fr = set()
+
 count_com = 0
 count_pol = 0
 count_groups = 0
 count_countries = 0
+
+count_emails = 0
+count_imported_emails = 0
+count_2nd_emails = 0
+
 
 def create_dictionary(profile):
     """
@@ -175,8 +189,8 @@ def add_homepage(mep_id, profile):
 def add_political_bodies(mep_id, memberships):
     full_string = ""
     st_sort_string = ""
-    global count_pol
-    
+    global count_pol, political_bodies_now_fr
+
     roles = [
         "def/ep-roles/PRESIDENT",
         "def/ep-roles/PRESIDENT_VICE",
@@ -208,7 +222,7 @@ def add_political_bodies(mep_id, memberships):
         # sorting needed as positions can change, triggering changes reports
         # still the french abbreviations
         for i in abbr_list:
-             a_config.political_bodies_now_fr.add(i)
+             political_bodies_now_fr.add(i)
              count_pol +=1
 
         role = last_part(role)
@@ -232,7 +246,8 @@ def add_political_bodies(mep_id, memberships):
     
 
 def add_committees(mep_id, memberships):
-    global count_com
+    global count_com, committees_now
+
     roles = [
         "def/ep-roles/CHAIR",
         "def/ep-roles/CHAIR_VICE",
@@ -262,7 +277,7 @@ def add_committees(mep_id, memberships):
         abbr_list = sorted(abbr_list)
         # sorting needed as positions can change, triggering changes reports
         for i in abbr_list:
-            a_config.committees_now.add(i)
+            committees_now.add(i)
             count_com +=1
             
             
@@ -280,7 +295,8 @@ def add_country_and_office(mep_id, memberships):
     represents country, note the api also has citizenship
     this API dict also has phones, buildings and offices
     """
-    global count_countries
+    global count_countries, countries_now
+
     represents_list = [
         m
         for m in memberships
@@ -301,7 +317,7 @@ def add_country_and_office(mep_id, memberships):
     represents = last_part(represents)
     represents = country_names.get(represents, represents)
     a_config.ep_dict[mep_id]["Country"] = represents
-    a_config.countries_now.add(represents)
+    countries_now.add(represents)
 
     citizenship = a_config.ep_dict[mep_id]["Citizen"]
     if represents != citizenship:
@@ -353,7 +369,7 @@ def add_national_party(mep_id, memberships):
         
 
 def add_ep_group(mep_id, memberships):
-    global count_groups
+    global count_groups, groups_now
     gps = ""
     classification = "def/ep-entities/EU_POLITICAL_GROUP"
 
@@ -391,12 +407,13 @@ def add_ep_group(mep_id, memberships):
     a_config.ep_dict[mep_id]["Group_role"] = role
     a_config.ep_dict[mep_id]["gps"] = gps
     
-    a_config.groups_now.add(org)
+    groups_now.add(org)
     
 
         
 
 def add_email(mep_id, profile):
+    global count_emails, count_imported_emails, count_2nd_emails
     email3 = ""
     emails = profile.get("hasEmail", [])
     if isinstance(emails, str):
@@ -409,18 +426,18 @@ def add_email(mep_id, profile):
 
     
     if email1:
-        a_config.count_emails += 1
+        count_emails += 1
         if email1 not in get_known_emails(mep_id):
             logger.info(f'new email:   "{mep_id}": "{email1}"')
 
     if email2:
-        a_config.count_2nd_emails += 1
+        count_2nd_emails += 1
         logger.debug(f"second email {mep_id} {email2}")
 
     if not email1:
         email3 = get_known_emails(mep_id)        
         if email3:
-            a_config.count_imported_emails += 1
+            count_imported_emails += 1
             # logger.debug(f" known emails imported: {mep_id}  {email1}")
         if not email3:
             logger.info(f"no email: {mep_id}")
@@ -472,6 +489,7 @@ def add_media(mep_id, profile):
     """ API uses labels like IST and MST, but Facebook has 3: FBW, FBP, FBK
         This function sweeps up Facebook as well, but to avoid issues, Facebook also has it own function
     """
+    global platforms_today
     accounts = profile.get("account", [])
     
     for a in accounts:
@@ -481,8 +499,8 @@ def add_media(mep_id, profile):
 
         list_social = tidy_url_list(list_social)
         
-        if medium and medium not in a_config.platforms_today:
-            a_config.platforms_today.append(medium)
+        if medium and medium not in platforms_today:
+            platforms_today.append(medium)
 
         write_media(mep_id, list_social, medium)    
 
@@ -512,64 +530,57 @@ def add_list_more(mep_id):
     a_config.ep_dict[mep_id]["more"] = ", ".join(html_list)
 
 
-def post_extraction():
-    global count_com
-    global count_pol
-    global count_groups
-    global count_countries
 
-    missing_com = [x for x in committees_2014 if x not in a_config.committees_now]
-    if len(missing_com) > 0:
-        logger.warning(f"sample or missing committees? {missing_com}")
-    committees_new = [x for x in a_config.committees_now if x not in committees_2014]
-    if len(committees_new) > 0:
-        logger.info(f"new or temporary committees? {committees_new}")
     
+
+def post_extraction():
+    global count_com, count_pol, count_groups, count_countries
+    global committees_now, countries_now, groups_now, political_bodies_now_fr
+    global count_emails, count_imported_emails, count_2nd_emails
+    global platforms_today, keys_today
     countries_2026 = list(country_names.values())
-    missing_countries = [x for x in countries_2026 if x not in a_config.countries_now]
-    if len(missing_countries) > 0:
-        logger.warning(f"sample or missing countries? {missing_countries}")    
-    countries_new = [x for x in a_config.countries_now if x not in countries_2026]
-    if len(countries_new) > 0:
-        logger.warning(f"new country? {countries_new}")
+            
+    report_missing_and_new(committees_2014, committees_now, "committees")
+    report_missing_and_new(countries_2026, countries_now, "countries")
+    report_missing_and_new(groups_2026, groups_now, "groups")
+    report_missing_and_new(political_bodies_2026_fr, political_bodies_now_fr, "political bodies")
+    report_missing_and_new(keys_today, known_main_api_keys, "main api key")
+    report_missing_and_new(platforms_today, known_media, "platforms")
     
-    missing_groups = [x for x in groups_2026 if x not in a_config.groups_now]
-    if len(missing_groups) > 0:
-        logger.warning(f"sample or missing groups? {missing_groups}")
-    groups_new = [x for x in a_config.groups_now if x not in groups_2026]
-    if len(groups_new) > 0:
-        logger.info(f"new or temporary groups? {groups_new}")
-    
-    
-    missing_pol = [x for x in political_bodies_2026_fr if x not in a_config.political_bodies_now_fr]
-    if len(missing_pol) > 0:
-        logger.warning(f"sample or missing political bodies (FR)? {missing_pol}")
-    pol_new = [x for x in a_config.political_bodies_now_fr if x not in political_bodies_2026_fr]
-    if len(pol_new) > 0:
-        logger.info(f"new political bodies (FR)? {pol_new}")
-    
-    # logger.info(f"platforms today: {a_config.platforms_today}")
-    # new_medium, could be used for dynamic csv field creation:
-    new_medium = [x for x in a_config.platforms_today if x not in known_media]
+    """
+    alternative approach, new _medium can potentially be used for dynamic csv field creation
+    new_medium = [x for x in platforms_today if x not in known_media]
     if new_medium:
         logger.warning(f"new social medium: {new_medium}")
-    # logger.info(f"all main EP API keys: {a_config.all_keys}")
-    new_api_key = [x for x in a_config.keys_today if x not in known_main_api_keys]
-    if new_api_key:
-        logger.warning(f"new api key: {new_api_key}")
-
-    logger.info(f"emails found: {a_config.count_emails}")
-    logger.info(f"imported known emails: {a_config.count_imported_emails}")
-    total_e = a_config.count_emails + a_config.count_imported_emails
+    # logger.info(f"all main EP API keys: {all_keys}")
+    """
+    
+    logger.info(f"emails found: {count_emails}")
+    logger.info(f"imported known emails: {count_imported_emails}")
+    total_e = count_emails + count_imported_emails
     logger.info(f"emails total: {total_e}")
-    logger.info(f"2nd emails found: {a_config.count_2nd_emails}")
+    logger.info(f"2nd emails found: {count_2nd_emails}")
 
     logger.info(f"countries membership: {count_countries}")
     logger.info(f"groups membership: {count_groups}")
     logger.info(f"committees membership: {count_com}")
-    logger.info(f"political bodies membership: {count_pol}")    
+    logger.info(f"political bodies membership: {count_pol}")
     
 
+
+def report_missing_and_new(entities_known, entities_now, name):
+    missing_ent = [x for x in entities_known if x not in entities_now]
+    if len(missing_ent) > 0:
+        logger.warning(f"sample or missing {name}? {missing_ent}")
+    new_ent = [x for x in entities_now if x not in entities_known]
+    if len(new_ent) > 0:
+        logger.info(f"new or temporary {name}? {new_ent}")
+
+
+
+
+
+    
 def get_field_names(code):
     return media_table.get(code, code)
     
@@ -598,10 +609,11 @@ def get_all_keys(profile):
     """
     get all main EP API keys
     """
+    global keys_today
     key_list = list(profile.keys())
-    keys_to_add = [x for x in key_list if x not in a_config.keys_today]
-    a_config.keys_today = a_config.keys_today + keys_to_add
-        
+    keys_to_add = [x for x in key_list if x not in keys_today]
+    keys_today = keys_today + keys_to_add
+
 
 def all_contact_points(mep_id, memberships):
 

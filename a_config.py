@@ -20,23 +20,12 @@ print_csv_flag = False
 
 
 # stuff for the script
-committees_now = set()
-countries_now = set()
-groups_now = set()
-political_bodies_now_fr = set()
 
 failed_downloads = []
 
 ep_dict = {}
 
-count_emails = 0
-count_imported_emails = 0
-count_2nd_emails = 0
-count_birthDates = 0
-
 roles_found = []
-platforms_today = []
-keys_today = []
 
 list_more = []
 list_more_html = []

@@ -8,13 +8,13 @@
 # good mix functions and media:
 # sample_meps = ["118859", "197770", "1909", "124884", "197552", "23699", "97968", "96791", "111412", "5565", "58766", "101039", "28223"]
 
-# sample_meps = ["118859", "197770", "1909","23699", "97968", "96791"]
+sample_meps = ["118859", "197770", "1909","23699", "97968", "96791"]
 
 # sample_meps = ["96791"] # 2 facebook
 
 # sample_meps = ["257081"] # http://
 
-sample_meps = ["118859"] # President EP
+# sample_meps = ["118859"] # President EP
 
 # sample_meps = ["197842"] # group disappeared, all have enddates
 
@@ -62,7 +62,7 @@ staff_strings = {
 
 
 # French abbreviations; 10 is 10th term EP
-political_bodies_2026_fr = ["PRDE", "BCPR", "PRCO", "BURO", "QUE", "10"] 
+political_bodies_2026_fr = ["PRDE", "BCPR", "PRCO", "BURO", "QUE", "10"]
 
 
 # political_bodies_2026 = ["QUE", "BURO", "CoP", "CCC", "CDC", "10"]
