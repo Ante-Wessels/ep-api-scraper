@@ -2,7 +2,7 @@
 
 # sample_meps = ["111412"]
 
-# first one fake, to test errors and continue (error 404, goes fast):
+# first one fake, to test errors and continuation (error 404, goes fast):
 # sample_meps = ["9999999999", "111412"]
 
 # good mix functions and media:
@@ -21,7 +21,7 @@ sample_meps = ["118859", "197770", "1909","23699", "97968", "96791"]
 
 
 # could be used for dynamically expanding list of csv output fields (presently other script)
-known_media = ["IST", "TWT", "FBW", "BLG", "YTB", "LNK", "TLG", "MST", "FBP"]
+known_platforms = ["MST", "IST", "TWT", "FBW", "BLG", "YTB", "LNK", "TLG", "FBP"]
 
 
 known_main_api_keys = ['id', 'type', 'identifier', 'label', 'notation_codictPersonId', 'bday', 'hasEmail', 'hasGender', 'hasHonorificPrefix', 'hasMembership', 'citizenship', 'placeOfBirth', 'account', 'familyName', 'givenName', 'homepage', 'img', 'sortLabel', 'upperFamilyName', 'upperGivenName', 'officialFamilyName', 'officialGivenName', 'upperOfficialFamilyName', 'upperOfficialGivenName']

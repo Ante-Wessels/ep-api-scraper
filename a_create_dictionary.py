@@ -27,7 +27,7 @@ from known_emails import get_known_emails
 
 import a_config
 
-from a_data import known_media, known_main_api_keys, group_name_en , gr_sort_str, group_pos_short, media_table, country_names, staff_strings, role_labels, gender_names, role_abbr, committees_2014, groups_2026, political_bodies_2026_fr
+from a_data import known_platforms, known_main_api_keys, group_name_en , gr_sort_str, group_pos_short, media_table, country_names, staff_strings, role_labels, gender_names, role_abbr, committees_2014, groups_2026, political_bodies_2026_fr
 
 
 
@@ -37,24 +37,16 @@ from a_logging_config import setup_logging
 logger = logging.getLogger()
 setup_logging()
 
-
-
-platforms_today = []
-keys_today = []
-
+platforms_now = set()
+keys_now = set()
 committees_now = set()
 countries_now = set()
 groups_now = set()
 political_bodies_now_fr = set()
 
-count_com = 0
-count_pol = 0
-count_groups = 0
-count_countries = 0
+count_com = count_pol = count_groups = count_countries = 0
 
-count_emails = 0
-count_imported_emails = 0
-count_2nd_emails = 0
+count_emails = count_imported_emails = count_2nd_emails = 0
 
 
 def create_dictionary(profile):
@@ -489,7 +481,7 @@ def add_media(mep_id, profile):
     """ API uses labels like IST and MST, but Facebook has 3: FBW, FBP, FBK
         This function sweeps up Facebook as well, but to avoid issues, Facebook also has it own function
     """
-    global platforms_today
+    global platforms_now
     accounts = profile.get("account", [])
     
     for a in accounts:
@@ -499,8 +491,8 @@ def add_media(mep_id, profile):
 
         list_social = tidy_url_list(list_social)
         
-        if medium and medium not in platforms_today:
-            platforms_today.append(medium)
+        if medium:
+            platforms_now.add(medium)
 
         write_media(mep_id, list_social, medium)    
 
@@ -537,19 +529,19 @@ def post_extraction():
     global count_com, count_pol, count_groups, count_countries
     global committees_now, countries_now, groups_now, political_bodies_now_fr
     global count_emails, count_imported_emails, count_2nd_emails
-    global platforms_today, keys_today
+    global platforms_now, keys_now
     countries_2026 = list(country_names.values())
-            
+
     report_missing_and_new(committees_2014, committees_now, "committees")
     report_missing_and_new(countries_2026, countries_now, "countries")
     report_missing_and_new(groups_2026, groups_now, "groups")
     report_missing_and_new(political_bodies_2026_fr, political_bodies_now_fr, "political bodies")
-    report_missing_and_new(keys_today, known_main_api_keys, "main api key")
-    report_missing_and_new(platforms_today, known_media, "platforms")
+    report_missing_and_new(known_main_api_keys, keys_now, "main api keys")
+    report_missing_and_new(known_platforms, platforms_now, "platforms")
     
     """
     alternative approach, new _medium can potentially be used for dynamic csv field creation
-    new_medium = [x for x in platforms_today if x not in known_media]
+    new_medium = [x for x in platforms_now if x not in known_platforms]
     if new_medium:
         logger.warning(f"new social medium: {new_medium}")
     # logger.info(f"all main EP API keys: {all_keys}")
@@ -569,9 +561,10 @@ def post_extraction():
 
 
 def report_missing_and_new(entities_known, entities_now, name):
-    missing_ent = [x for x in entities_known if x not in entities_now]
-    if len(missing_ent) > 0:
-        logger.warning(f"sample or missing {name}? {missing_ent}")
+    if not a_config.use_sample:
+        missing_ent = [x for x in entities_known if x not in entities_now]
+        if len(missing_ent) > 0:
+            logger.warning(f"missing {name}? {missing_ent}")
     new_ent = [x for x in entities_now if x not in entities_known]
     if len(new_ent) > 0:
         logger.info(f"new or temporary {name}? {new_ent}")
@@ -605,14 +598,17 @@ def get_del_link(i, short_role):
     return f"{short_role}:<a href=https://www.europarl.europa.eu/delegations/en/{i}>{i}</a>"
 
 
+
 def get_all_keys(profile):
     """
     get all main EP API keys
     """
-    global keys_today
+    global keys_now
     key_list = list(profile.keys())
-    keys_to_add = [x for x in key_list if x not in keys_today]
-    keys_today = keys_today + keys_to_add
+    for i in key_list:
+        keys_now.add(i)
+    # keys_to_add = [x for x in key_list if x not in keys_now]
+    # keys_now = keys_now + keys_to_add
 
 
 def all_contact_points(mep_id, memberships):
