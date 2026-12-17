@@ -216,7 +216,7 @@ def add_political_bodies(mep_id, memberships):
         for i in abbr_list:
              political_bodies_now_fr.add(i)
              count_pol +=1
-
+             
         role = last_part(role)
         role = role_labels.get(role, role.replace("_", " ").title())
         short_role = role_abbr.get(role, role)
@@ -271,8 +271,6 @@ def add_committees(mep_id, memberships):
         for i in abbr_list:
             committees_now.add(i)
             count_com +=1
-            
-            
 
         role = last_part(role)
         role = role_labels.get(role, role.replace("_", " ").title())        

@@ -100,14 +100,21 @@ def download_mep_pages(active_ids, session: requests.Session):
     if a_config.use_sample:
         meps_to_do = sample_meps
         logger.info(f"Found {len(active_ids)} meps total")
-        logger.info(f"Sample: download {len(meps_to_do)}")
+        print("")
+        logger.info(f"download --- SAMPLE --- {len(meps_to_do)}")
+        time.sleep(2)
+        logger.info(f"download only: {meps_to_do}")
+
     else:
         meps_to_do = active_ids
-        logger.info(f"Found {len(active_ids)} meps total; download all")
+        print("")
+        logger.info(f"--- DOWNLOAD ALL: --- {len(active_ids)} ---")
+        time.sleep(2)        
 
     # loop
     loop_meps(meps_to_do, session)
     number_fails = len(a_config.failed_downloads)
+    print("")
     logger.info(f"failed downloads run 1: {number_fails}")
 
     # loop again, bad gateway often disappears after a while
