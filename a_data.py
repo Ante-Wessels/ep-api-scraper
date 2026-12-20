@@ -40,32 +40,27 @@ role_labels = {
 
 
 
-staff_strings = {
-    # PRDE = CDC
-    # BCPR = CoP
-    # PRCO = CCC
-    # M:10 = Member 10th term EP
-    "M:10": "",
-    "M:11": "",
-    "M:12": "",
-    "PRES:10 PRES:BCPR PRES:BURO     M:PRDE": "PRES:EP CoP BURO M:CDC",
-    "Ch:PRCO   M:10": "Ch:CCC",
-    "VP:10    M:BURO": "VP:EP M:BURO",
-    "M:BURO M:QUE": "M:QUE BURO",
-    "Ch:PRCO": "Ch:CCC",
-    "M:PRCO": "M:CCC",
-    "M:BCPR": "M:CoP",
-    "M:10 M:PRCO": "M:CCC",
-    "M:10 M:BCPR": "M:CoP",
-    "M:10 M:PRDE": "M:CDC",
-    }
+pol_bodies_en = {
+    "PRDE": "CDC",
+    "BCPR": "CoP",
+    "PRCO": "CCC",
+    "10": "EP",
+    "11": "EP",
+    "12": "EP",
+}
 
+
+
+
+staff_strings = {
+    "PRES: BURO CoP EP M: CDC": "PRES: EP CoP BURO M: CDC"
+}
 
 # French abbreviations; 10 is 10th term EP
-political_bodies_2026_fr = ["PRDE", "BCPR", "PRCO", "BURO", "QUE", "10"]
+# political_bodies_2026_fr = ["PRDE", "BCPR", "PRCO", "BURO", "QUE", "10"]
 
 
-# political_bodies_2026 = ["QUE", "BURO", "CoP", "CCC", "CDC", "10"]
+political_bodies_2026 = ["QUE", "BURO", "CoP", "CCC", "CDC", "EP"]
 
 
 country_names = {

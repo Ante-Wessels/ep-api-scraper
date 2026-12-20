@@ -27,7 +27,7 @@ from known_emails import get_known_emails
 
 import a_config
 
-from a_data import known_platforms, known_main_api_keys, group_name_en , gr_sort_str, group_pos_short, media_table, country_names, staff_strings, role_labels, gender_names, role_abbr, committees_2014, groups_2026, political_bodies_2026_fr
+from a_data import known_platforms, known_main_api_keys, group_name_en , gr_sort_str, group_pos_short, media_table, country_names, staff_strings, role_labels, gender_names, role_abbr, committees_2014, groups_2026, political_bodies_2026, pol_bodies_en
 
 
 
@@ -42,7 +42,7 @@ keys_now = set()
 committees_now = set()
 countries_now = set()
 groups_now = set()
-political_bodies_now_fr = set()
+political_bodies_now = set()
 
 count_com = count_pol = count_groups = count_countries = 0
 
@@ -181,7 +181,7 @@ def add_homepage(mep_id, profile):
 def add_political_bodies(mep_id, memberships):
     full_string = ""
     st_sort_string = ""
-    global count_pol, political_bodies_now_fr
+    global count_pol, political_bodies_now
 
     roles = [
         "def/ep-roles/PRESIDENT",
@@ -199,6 +199,7 @@ def add_political_bodies(mep_id, memberships):
     }
         
     for role in roles:
+        abbr_str = ""
         current_orgs = [
         m.get("organization")
         for m in memberships
@@ -208,26 +209,29 @@ def add_political_bodies(mep_id, memberships):
         and m.get("organization") is not None
         ]
 
-        current_orgs = [o.replace("org/", "") for o in current_orgs]
-        abbr_list = [lookup_ep_id(o) for o in current_orgs]
-        abbr_list = sorted(abbr_list)
+        current_orgs = [x.replace("org/", "") for x in current_orgs]
+        abbr_list = [lookup_ep_id(x) for x in current_orgs]
+        abbr_list = [pol_bodies_en.get(x, x) for x in abbr_list]
         # sorting needed as positions can change, triggering changes reports
-        # still the french abbreviations
+        abbr_list = sorted(abbr_list)
+        if role == "def/ep-roles/MEMBER":
+            # get rid of ~705 Member of EP, keep Pres and VP EP
+            abbr_list = [x for x in abbr_list if x != "EP"]
+
         for i in abbr_list:
-             political_bodies_now_fr.add(i)
+             political_bodies_now.add(i)
              count_pol +=1
              
         role = last_part(role)
         role = role_labels.get(role, role.replace("_", " ").title())
         short_role = role_abbr.get(role, role)
         
-
-        abbr_list = [f"{short_role}:{i}" for i in abbr_list]
-        abbr_str = " ".join(abbr_list)
+        if abbr_list:
+            abbr_str = " ".join(abbr_list)
+            abbr_str = short_role + ": " + abbr_str
         full_string = full_string + " " + abbr_str
 
-    full_string = full_string.strip()
-    # translation to English abbreviations here:
+    full_string = " ".join(full_string.split())
     full_string = staff_strings.get(full_string, full_string)
 
     st_sort_string = sort_staff(full_string)
@@ -525,7 +529,7 @@ def add_list_more(mep_id):
 
 def post_extraction():
     global count_com, count_pol, count_groups, count_countries
-    global committees_now, countries_now, groups_now, political_bodies_now_fr
+    global committees_now, countries_now, groups_now, political_bodies_now
     global count_emails, count_imported_emails, count_2nd_emails
     global platforms_now, keys_now
     countries_2026 = list(country_names.values())
@@ -533,7 +537,7 @@ def post_extraction():
     report_missing_and_new(committees_2014, committees_now, "committees")
     report_missing_and_new(countries_2026, countries_now, "countries")
     report_missing_and_new(groups_2026, groups_now, "groups")
-    report_missing_and_new(political_bodies_2026_fr, political_bodies_now_fr, "political bodies")
+    report_missing_and_new(political_bodies_2026, political_bodies_now, "political bodies")
     report_missing_and_new(known_main_api_keys, keys_now, "main api keys")
     report_missing_and_new(known_platforms, platforms_now, "platforms")
     
@@ -663,15 +667,15 @@ def sort_staff(s):
     Sort staff based on their roles.
     """
     sorting_dict = {
-        "PRES:EP": "A",
-        "VP:EP": "B",
-        "M:QUE": "C",
-        "M:BURO": "C",
-        "M:CoP": "D",
-        "Ch:CCC": "E",
-        "M:CCC": "F",
-        "Ch:CDC": "G",
-        "M:CDC": "H",
+        "PRES: EP": "A",
+        "VP: EP": "B",
+        "M: QUE": "C",
+        "M: BURO": "C",
+        "M: CoP": "D",
+        "Ch: CCC": "E",
+        "M: CCC": "F",
+        "Ch: CDC": "G",
+        "M: CDC": "H",
     }
 
     for key, value in sorting_dict.items():
