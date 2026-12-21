@@ -39,6 +39,10 @@ role_labels = {
 }
 
 
+political_bodies_2026 = ["QUE", "BURO", "CoP", "CCC", "CDC", "EP"]
+
+# French abbreviations; 10 is 10th term EP
+# political_bodies_2026_fr = ["PRDE", "BCPR", "PRCO", "BURO", "QUE", "10"]
 
 pol_bodies_en = {
     "PRDE": "CDC",
@@ -51,16 +55,12 @@ pol_bodies_en = {
 
 
 
-
+# per role rewrite
 staff_strings = {
-    "PRES: BURO CoP EP M: CDC": "PRES: EP CoP BURO M: CDC"
+    "PRES: BURO CoP EP": "PRES: EP CoP BURO",
+    "M: BURO QUE": "M: QUE BURO",
 }
 
-# French abbreviations; 10 is 10th term EP
-# political_bodies_2026_fr = ["PRDE", "BCPR", "PRCO", "BURO", "QUE", "10"]
-
-
-political_bodies_2026 = ["QUE", "BURO", "CoP", "CCC", "CDC", "EP"]
 
 
 country_names = {

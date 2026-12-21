@@ -231,15 +231,13 @@ def add_political_bodies(mep_id, memberships):
             abbr_str = short_role + ": " + abbr_str
         full_string = full_string + " " + abbr_str
 
-    full_string = " ".join(full_string.split())
-    full_string = staff_strings.get(full_string, full_string)
+        full_string = " ".join(full_string.split())
+        full_string = staff_strings.get(full_string, full_string)
 
     st_sort_string = sort_staff(full_string)
     a_config.ep_dict[mep_id][f"Political_bodies"] = full_string
     a_config.ep_dict[mep_id][f"PBs"] = st_sort_string
-        
 
-    
 
 def add_committees(mep_id, memberships):
     global count_com, committees_now
