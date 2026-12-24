@@ -8,11 +8,15 @@ use_sample = False
 # use_sample = True
 
 # for debugging, csv with all fields
-# the formatted json often usually enough
+# the formatted json is usually enough
 print_csv_flag = False
 
 
-
+# for debugging
+# print profile gives a lot of output
+# you may like to try this with 1 mep first
+# and use: run > profile.txt
+print_profile = False
 
 
 

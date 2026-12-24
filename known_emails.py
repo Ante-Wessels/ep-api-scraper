@@ -14,6 +14,7 @@ Internet
 
 def get_known_emails(id):
     info = {
+        "283380": "svante.linusson@europarl.europa.eu",
         "280663": "balazs.orban@europarl.europa.eu",
         "198471": "robert.gabel@europarl.europa.eu",
         "101039": "paolo.borchia@europarl.europa.eu",

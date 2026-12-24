@@ -167,7 +167,8 @@ def loop_meps(meps_to_do, session):
         if "data" in profile_data and isinstance(profile_data["data"], list) and len(profile_data["data"]) > 0:
             profile = profile_data["data"][0]
         
-        # print(profile)
+        if a_config.print_profile:
+            print(profile)
 
         Full_Name = profile.get("label", {})
         Full_Name = Full_Name.get("en") if isinstance(Full_Name, dict) else Full_Name

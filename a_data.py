@@ -8,15 +8,17 @@
 # good mix functions and media:
 # sample_meps = ["118859", "197770", "1909", "124884", "197552", "23699", "97968", "96791", "111412", "5565", "58766", "101039", "28223"]
 
-sample_meps = ["118859", "197770", "1909","23699", "97968", "96791"]
+# sample_meps = ["118859", "197770", "1909","23699", "97968", "96791"]
 
 # sample_meps = ["96791"] # 2 facebook
 
 # sample_meps = ["257081"] # http://
 
-# sample_meps = ["118859"] # President EP
+sample_meps = ["118859"] # President EP
 
 # sample_meps = ["197842"] # group disappeared, all have enddates
+
+# sample_meps = ["1917", "28615", "96697", "124766"] # FISC DROI 
 
 
 
@@ -25,7 +27,6 @@ known_platforms = ["MST", "IST", "TWT", "FBW", "BLG", "YTB", "LNK", "TLG", "FBP"
 
 
 known_main_api_keys = ['id', 'type', 'identifier', 'label', 'notation_codictPersonId', 'bday', 'hasEmail', 'hasGender', 'hasHonorificPrefix', 'hasMembership', 'citizenship', 'placeOfBirth', 'account', 'familyName', 'givenName', 'homepage', 'img', 'sortLabel', 'upperFamilyName', 'upperGivenName', 'officialFamilyName', 'officialGivenName', 'upperOfficialFamilyName', 'upperOfficialGivenName']
-
 
 
 role_labels = {
@@ -54,13 +55,11 @@ pol_bodies_en = {
 }
 
 
-
 # per role rewrite
 staff_strings = {
     "PRES: BURO CoP EP": "PRES: EP CoP BURO",
     "M: BURO QUE": "M: QUE BURO",
 }
-
 
 
 country_names = {
@@ -107,13 +106,10 @@ country_names = {
 """    
 
 
-
-
 gender_names = {
     "FEMALE": "F",
     "MALE": "M",
 }
-
 
 
 # some presently unused, at the end
